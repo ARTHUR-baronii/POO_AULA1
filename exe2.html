@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2</title>
+    <Script>
+        class Termostato {
+        constructor(temperaturaInicial = 20) {
+            this.temperatura = temperaturaInicial;
+            this.LIMITE_MIN = 10;
+            this.LIMITE_MAX = 35;
+            }
+            aumentarTemp() {
+                if (this.temperatura < this.LIMITE_MAX) {
+                this.temperatura++;
+                console.log(`Temperatura aumentada para ${this.temperatura}°C.`);
+            } else {
+                console.log(`Aviso: Limite máximo atingido! A temperatura permanece em ${this.LIMITE_MAX}°C.`);
+            }
+            }
+            diminuirTemp() {
+                if (this.temperatura > this.LIMITE_MIN) {
+                this.temperatura--;
+                console.log(`Temperatura diminuída para ${this.temperatura}°C.`);
+            } else {
+                console.log(`Aviso: Limite mínimo atingido! A temperatura permanece em ${this.LIMITE_MIN}°C.`);
+            }
+            }
+            status() {
+                console.log(`[STATUS] Temperatura atual do termostato: ${this.temperatura}°C`);
+            }
+        }
+        const meuTermostato = new Termostato(33);
+          
+        meuTermostato.status();
+        meuTermostato.aumentarTemp();
+        meuTermostato.aumentarTemp();
+        meuTermostato.aumentarTemp();
+        meuTermostato.status();
+    </Script>
+</head>
+<body>
+    
+</body>
+</html>

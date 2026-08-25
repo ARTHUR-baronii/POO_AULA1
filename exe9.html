@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 9</title>
+    <script>
+        class Tarefa {
+  constructor(descricao) {
+    this.descricao = descricao;
+    this.concluida = false;
+  }
+
+  concluir() {
+    if (this.concluida) {
+      console.log(`A tarefa "${this.descricao}" já estava concluída.`);
+      return;
+    }
+    this.concluida = true;
+    console.log(`Tarefa "${this.descricao}" concluída.`);
+  }
+
+  reabrir() {
+    if (!this.concluida) {
+      console.log(`A tarefa "${this.descricao}" já está em aberto.`);
+      return;
+    }
+    this.concluida = false;
+    console.log(`Tarefa "${this.descricao}" reaberta.`);
+  }
+}
+
+class GerenciadorDeTarefas {
+  constructor() {
+    this.tarefas = [];
+  }
+
+  adicionarTarefa(descricao) {
+    const novaTarefa = new Tarefa(descricao);
+    this.tarefas.push(novaTarefa);
+    console.log(`Tarefa "${descricao}" adicionada.`);
+    return novaTarefa;
+  }
+
+  listarPendentes() {
+    console.log("\n--- Tarefas Pendentes ---");
+    const pendentes = this.tarefas.filter((tarefa) => !tarefa.concluida);
+
+    if (pendentes.length === 0) {
+      console.log("Nenhuma tarefa pendente.");
+    } else {
+      pendentes.forEach((tarefa) => console.log(`- ${tarefa.descricao}`));
+    }
+    console.log("-------------------------\n");
+  }
+
+  obterEstatisticas() {
+    const total = this.tarefas.length;
+    const concluidas = this.tarefas.filter((tarefa) => tarefa.concluida).length;
+    const porcentagem = total === 0 ? 0 : (concluidas / total) * 100;
+
+    console.log("\n--- Estatísticas ---");
+    console.log(`Total de tarefas: ${total}`);
+    console.log(`Concluídas: ${concluidas}`);
+    console.log(`${porcentagem.toFixed(0)}% das tarefas concluídas`);
+    console.log("---------------------\n");
+  }
+}
+const gerenciador = new GerenciadorDeTarefas();
+
+const tarefa1 = gerenciador.adicionarTarefa("Estudar JavaScript");
+const tarefa2 = gerenciador.adicionarTarefa("Fazer exercícios");
+const tarefa3 = gerenciador.adicionarTarefa("Revisar POO");
+gerenciador.adicionarTarefa("Assistir aula 17");
+gerenciador.listarPendentes(); 
+tarefa1.concluir();
+tarefa2.concluir();
+gerenciador.listarPendentes();     
+gerenciador.obterEstatisticas();   
+tarefa1.reabrir();
+gerenciador.obterEstatisticas();   
+</script>
+</head>
+<body>
+    
+</body>
+</html>

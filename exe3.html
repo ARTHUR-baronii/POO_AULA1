@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 3</title>
+    <Script>
+        class Aluno {
+        constructor(nome) {
+            this.nome = nome;
+            this.notas = [];
+            }
+            adicionarNota(nota) {
+            this.notas.push(nota);
+                console.log(`Nota ${nota} adicionada para o aluno ${this.nome}.`);
+            }
+            calcularMedia() {
+            if (this.notas.length === 0) {
+            return 0;
+              }
+            let soma = 0;
+            for (let i = 0; i < this.notas.length; i++) {
+            soma += this.notas[i];
+              }
+            let media = soma / this.notas.length;
+            return media;
+            }
+            verificarAprovacao() {
+            let media = this.calcularMedia();
+                console.log(`\n--- Resultado de ${this.nome} ---`);
+                console.log(`Média final: ${media.toFixed(1)}`);
+          
+            if (media >= 7) {
+                console.log("Situação: Aprovado");
+              } else if (media >= 5) {
+                console.log("Situação: Em Recuperação");
+              } else {
+                console.log("Situação: Reprovado");
+              }
+            }
+          }
+          const aluno1 = new Aluno("Carlos");
+          aluno1.adicionarNota(8.0);
+          aluno1.adicionarNota(6.5);
+          aluno1.adicionarNota(7.5);
+          aluno1.verificarAprovacao();
+    </Script>
+</head>
+<body>
+    
+</body>
+</html>
